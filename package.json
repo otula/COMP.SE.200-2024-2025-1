@@ -7,7 +7,8 @@
   "scripts": {
     "test": "mocha",
     "coverage": "c8 mocha",
-    "report": "mocha --reporter mochawesome"
+    "report": "mocha --reporter mochawesome",
+    "test:ci": "c8 mocha --reporter mochawesome"
   },
   "author": "",
   "license": "MIT",

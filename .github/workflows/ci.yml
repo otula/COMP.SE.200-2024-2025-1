@@ -1,0 +1,53 @@
+# CI pipeline for the COMP.SE.200 Part 2 unit tests.
+# On every push and pull request it installs the dependencies, runs the
+# tests with coverage for the ten selected files, sends the coverage to
+# Coveralls and keeps the test and coverage reports as an artifact.
+name: Unit tests and coverage
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on Node.js 22
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies from package-lock.json
+        run: npm ci
+
+      - name: Run the tests with coverage
+        run: npm run test:ci
+
+      # The steps below also run when tests fail. A failing test can show a
+      # library defect, and its coverage and reports are still needed.
+      - name: Send coverage to Coveralls
+        if: ${{ !cancelled() }}
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: coverage/lcov.info
+          format: lcov
+
+      - name: Save the test and coverage reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            mochawesome-report/
+            coverage/
+          retention-days: 60
