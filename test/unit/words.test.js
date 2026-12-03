@@ -80,16 +80,17 @@ describe('words: text without any word (WO-10 to WO-12)', () => {
 
 // WO-13 and WO-14 fail: the JSDoc gives string the default '' (words.js
 // line 19), but words.js does not implement it, so match is called on
-// undefined or null and throws TypeError. They are skipped for now, so that
-// a new failure in other tests is easy to see during development. They must
-// be enabled again (it.skip back to it) before the code freeze, so that the
-// final CI run shows the defect.
+// undefined or null and throws TypeError. Defect report: issue #1,
+// https://github.com/ruowen6/se200-p2/issues/1 (label test-skipped).
+// They are skipped for now, so that a new failure in other tests is easy to
+// see during development. They must be enabled again (it.skip back to it)
+// before the code freeze, so that the final CI run shows the defect.
 describe('words: missing text (WO-13 and WO-14)', () => {
-  it.skip('WO-13-missingString: words() returns []', () => {
+  it.skip('WO-13-missingString [#1]: words() returns []', () => {
     expect(words()).to.deep.equal([])
   })
 
-  it.skip('WO-14-nullString: words(null) returns []', () => {
+  it.skip('WO-14-nullString [#1]: words(null) returns []', () => {
     expect(words(null)).to.deep.equal([])
   })
 })
