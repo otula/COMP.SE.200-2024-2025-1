@@ -1,10 +1,12 @@
 // Unit tests for get (COMP.SE.200 Part 2, task C7).
 //
-// The cases GET-01 to GET-08 follow the design table for get in the test
-// report appendix. They are scenario cases: each one is an input that the
-// store meets when it reads fields from a response in S1-S3. get.js has two
+// The cases follow the design table for get in the test report appendix.
+// GET-01 to GET-08 are scenario cases: each one is an input that the store
+// meets when it reads fields from a response in S1-S3. get.js has two
 // decisions (lines 28 and 29), and these cases reach all four outcomes, so no
 // extra code-structure cases are needed.
+// GET-09 and GET-10 are boundary and robustness cases (Part 1 section 4.1):
+// get must handle a missing object or a missing path without an exception.
 //
 // No stub is used: get.js only imports baseGet from .internal, which is
 // assumed to work. Expected results come from the JSDoc of get.js.
@@ -57,5 +59,15 @@ describe('get: scenario cases from the test design (GET-01 to GET-08)', () => {
 
   it("GET-08-zeroValueKept: get(cart, 'total', 'N/A') returns 0", () => {
     expect(getAndCheckUnchanged(makeCart(), 'total', 'N/A')).to.equal(0)
+  })
+})
+
+describe('get: boundary and robustness cases from the test design (GET-09 to GET-10)', () => {
+  it("GET-09-undefinedObject: get(undefined, 'name', 'default') returns 'default'", () => {
+    expect(getAndCheckUnchanged(undefined, 'name', 'default')).to.equal('default')
+  })
+
+  it("GET-10-undefinedPath: get(product, undefined, 'default') returns 'default'", () => {
+    expect(getAndCheckUnchanged(makeProduct(), undefined, 'default')).to.equal('default')
   })
 })
