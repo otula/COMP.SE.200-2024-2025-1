@@ -1,0 +1,18 @@
+{
+  "all": true,
+  "src": ["src"],
+  "include": [
+    "src/toNumber.js",
+    "src/isEmpty.js",
+    "src/toFinite.js",
+    "src/get.js",
+    "src/reduce.js",
+    "src/ceil.js",
+    "src/eq.js",
+    "src/filter.js",
+    "src/words.js",
+    "src/chunk.js"
+  ],
+  "exclude": ["src/.internal/**", "test/**"],
+  "reporter": ["text", "html", "lcov"]
+}
