@@ -16,7 +16,7 @@
 import { expect } from 'chai'
 import toNumber from '../../src/toNumber.js'
 
-describe('toNumber: scenario cases from the test design (TN-01 to TN-08)', () => {
+describe('toNumber: scenario cases from the test design (TN-01 to TN-08) [real dependencies: isObject, isSymbol]', () => {
   it('TN-01-number: toNumber(12.5) returns 12.5', () => {
     expect(toNumber(12.5)).to.equal(12.5)
   })
@@ -50,7 +50,7 @@ describe('toNumber: scenario cases from the test design (TN-01 to TN-08)', () =>
   })
 })
 
-describe('toNumber: code-structure cases from the test design (TN-09 to TN-13)', () => {
+describe('toNumber: code-structure cases from the test design (TN-09 to TN-13) [real dependencies: isObject, isSymbol]', () => {
   it("TN-09-binaryString: toNumber('0b101') returns 5", () => {
     expect(toNumber('0b101')).to.equal(5)
   })
@@ -79,7 +79,7 @@ describe('toNumber: code-structure cases from the test design (TN-09 to TN-13)',
   })
 })
 
-describe('toNumber: boundary and robustness cases from the test design (TN-14 to TN-20)', () => {
+describe('toNumber: boundary and robustness cases from the test design (TN-14 to TN-20) [real dependencies: isObject, isSymbol]', () => {
   it('TN-14-minimumValue: toNumber(Number.MIN_VALUE) returns 5e-324', () => {
     expect(toNumber(Number.MIN_VALUE)).to.equal(5e-324)
   })
@@ -109,7 +109,7 @@ describe('toNumber: boundary and robustness cases from the test design (TN-14 to
   })
 })
 
-describe('toNumber: JSDoc examples used as written (TN-21 and TN-22)', () => {
+describe('toNumber: JSDoc examples used as written (TN-21 and TN-22) [real dependencies: isObject, isSymbol]', () => {
   it('TN-21-jsdocNumber: toNumber(3.2) returns 3.2', () => {
     expect(toNumber(3.2)).to.equal(3.2)
   })

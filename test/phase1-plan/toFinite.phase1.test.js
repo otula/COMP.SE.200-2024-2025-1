@@ -22,7 +22,7 @@ import * as td from 'testdouble'
 // It is the value of Number.MAX_VALUE.
 const MAX_FINITE = 1.7976931348623157e+308
 
-describe('toFinite: Phase 1 plan suite (Part 1 Appendix I), toNumber stubbed', () => {
+describe('toFinite: Phase 1 plan suite (Part 1 Appendix I) [isolated: toNumber replaced by a test double]', () => {
   let toNumber
   let toFinite
 

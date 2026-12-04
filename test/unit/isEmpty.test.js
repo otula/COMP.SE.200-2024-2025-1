@@ -28,7 +28,7 @@ const isEmptyAndCheckUnchanged = (value) => {
   return result
 }
 
-describe('isEmpty: scenario cases from the test design (IE-01 to IE-10)', () => {
+describe('isEmpty: scenario cases from the test design (IE-01 to IE-10) [real dependencies: isArguments, isArrayLike, isBuffer, isTypedArray]', () => {
   it('IE-01-nullValue: isEmpty(null) returns true', () => {
     expect(isEmpty(null)).to.equal(true)
   })
@@ -70,7 +70,7 @@ describe('isEmpty: scenario cases from the test design (IE-01 to IE-10)', () => 
   })
 })
 
-describe('isEmpty: code-structure cases from the test design (IE-11 to IE-13)', () => {
+describe('isEmpty: code-structure cases from the test design (IE-11 to IE-13) [real dependencies: isArguments, isArrayLike, isBuffer, isTypedArray]', () => {
   it('IE-11-emptyMap: isEmpty(new Map()) returns true', () => {
     expect(isEmpty(new Map())).to.equal(true)
   })
@@ -86,7 +86,7 @@ describe('isEmpty: code-structure cases from the test design (IE-11 to IE-13)', 
   })
 })
 
-describe('isEmpty: boundary and robustness cases from the test design (IE-14 to IE-17)', () => {
+describe('isEmpty: boundary and robustness cases from the test design (IE-14 to IE-17) [real dependencies: isArguments, isArrayLike, isBuffer, isTypedArray]', () => {
   it("IE-14-singleCharacter: isEmpty('a') returns false", () => {
     expect(isEmpty('a')).to.equal(false)
   })
@@ -104,7 +104,7 @@ describe('isEmpty: boundary and robustness cases from the test design (IE-14 to 
   })
 })
 
-describe('isEmpty: JSDoc examples from the test design (IE-18 and IE-19)', () => {
+describe('isEmpty: JSDoc examples from the test design (IE-18 and IE-19) [real dependencies: isArguments, isArrayLike, isBuffer, isTypedArray]', () => {
   it('IE-18-jsdocNumberExample: isEmpty(1) returns true', () => {
     expect(isEmpty(1)).to.equal(true)
   })
