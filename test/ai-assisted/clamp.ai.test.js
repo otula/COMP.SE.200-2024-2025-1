@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import clamp from "../../src/clamp.js";
 
-describe("clamp", () => {
+describe("AI assisted clamp", () => {
   it("returns the lower bound when number is below the lower bound", () => {
     assert.strictEqual(clamp(-10, -5, 5), -5);
   });
